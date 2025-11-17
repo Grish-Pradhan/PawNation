@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawNation Nepal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --ink: #111827;
+      --accent: #c08457;
+      --accent-dark: #8b5a2b;
+      --canvas: #f8f5f1;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background: radial-gradient(circle at 15% 20%, rgba(17, 24, 39, 0.06), transparent 45%),
+                  radial-gradient(circle at 80% 0%, rgba(192, 132, 87, 0.08), transparent 40%),
+                  var(--canvas);
+      color: var(--ink);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .tag {
+      font-family: 'Raleway', sans-serif;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      color: var(--accent-dark);
+    }
+
+    .himalayan-gradient {
+      background: linear-gradient(120deg, #0b1220, #172233 55%, #213246);
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .tile {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(17, 24, 39, 0.06);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+    }
+
+    .soft-border {
+      border: 1px solid rgba(192, 132, 87, 0.2);
+    }
+
+    .text-accent { color: var(--accent); }
+    .text-accent-dark { color: var(--accent-dark); }
+
+    .rounded-img { border-radius: 32px; overflow: hidden; }
+
+    .overlay-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="text-slate-900">
+
+  <!-- Header -->
+  <header class="himalayan-gradient text-white">
+    <nav class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/10 rounded-2xl p-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+            <path d="M12 2c1.1 0 2 .9 2 2 0 .5-.2 1-.5 1.4l-2.5 3.2-2.5-3.2C8.2 5 8 4.5 8 4c0-1.1.9-2 2-2h2zm-6.6 5l.7.1c1 .1 1.9.7 2.3 1.6l1.3 2.6-4.4 1.4c-1.6.5-3.3-.7-3.3-2.4 0-1.5 1.1-2.7 2.5-3.3l.9-.4zm13.2 0l.9.4c1.4.6 2.5 1.8 2.5 3.3 0 1.7-1.7 2.9-3.3 2.4l-4.4-1.4 1.3-2.6c.4-.9 1.3-1.5 2.3-1.6l.7-.1zM7.5 15.2l1.8-.6c1.2-.4 2.5-.4 3.7 0l1.8.6c1.4.5 2.2 1.9 1.8 3.3-.5 1.7-2.3 2.7-4.1 2.3h-.7c-1.8.4-3.6-.6-4.1-2.3-.4-1.4.4-2.8 1.8-3.3z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xl font-semibold">PawNation Nepal</p>
+          <p class="text-white/70 text-[0.6rem] tracking-[0.45em] uppercase">Kathmandu Valley Network</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-5 text-white/80">
+        <a href="#vision" class="hover:text-white">Vision</a>
+        <a href="#initiatives" class="hover:text-white">Initiatives</a>
+        <a href="#community" class="hover:text-white">Community</a>
+        <a href="#adoptions" class="hover:text-white">Adoptions</a>
+        <a href="#contact" class="hover:text-white">Connect</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="max-w-6xl mx-auto px-6 pb-20 pt-10 grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-center">
+      <div class="space-y-6">
+        <p class="uppercase tracking-[0.5em] text-xs text-white/60">Caring for Animals Across Nepal</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
+          Supporting street and companion animals across communities.
+        </h1>
+        <p class="text-white/80 text-lg">
+          PawNation coordinates shelters, rescue operations, sterilization programs, and community care initiatives to ensure animal welfare.
+        </p>
+      </div>
+      <div class="relative">
+        <div class="rounded-[36px] overflow-hidden shadow-2xl border border-white/25">
+          <img src="https://images.unsplash.com/photo-1494256997604-768d1f608cac?auto=format&fit=crop&w=1000&q=80" alt="Dog in Kathmandu" class="w-full h-80 object-cover" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-6 py-20 space-y-20">
+
+    <!-- Vision -->
+    <section id="vision" class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="panel rounded-3xl p-8 space-y-5">
+        <p class="tag">Our Promise</p>
+        <h2 class="text-3xl font-semibold">Compassion in Action</h2>
+        <p class="text-slate-600">
+          PawNation unites caregivers, veterinarians, and volunteers to provide humane education, rescue, rehabilitation, and sterilization programs.
+        </p>
+        <ul class="space-y-3 text-slate-700">
+          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Tele-veterinary support connecting rural communities.</li>
+          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Community kitchens providing over 800 meals daily.</li>
+          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Humane education in schools, temples, and youth clubs.</li>
+        </ul>
+      </div>
+      <div class="rounded-img shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="Himalayan landscape" class="w-full h-80 object-cover rounded-[32px]" />
+      </div>
+    </section>
+
+    <!-- Initiatives -->
+    <section id="initiatives" class="space-y-10">
+      <div class="text-center space-y-3 max-w-3xl mx-auto">
+        <p class="tag text-accent">Core Initiatives</p>
+        <h2 class="text-3xl font-semibold">Programs Across Nepal</h2>
+        <p class="text-slate-600">
+          Initiatives adapt to local geography and community needs, ensuring safe and dignified care for animals.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="tile">
+          <p class="text-3xl">🚑</p>
+          <h3 class="text-xl font-semibold mt-4">Rescue Operations</h3>
+          <p class="text-slate-600 mt-2">
+            Coordinated rescues for injured or at-risk animals in urban and rural areas.
+          </p>
+        </article>
+        <article class="tile">
+          <p class="text-3xl">🏥</p>
+          <h3 class="text-xl font-semibold mt-4">Rehabilitation & Care</h3>
+          <p class="text-slate-600 mt-2">
+            Providing medical treatment, shelter, and rehabilitation for animals in need.
+          </p>
+        </article>
+        <article class="tile">
+          <p class="text-3xl">🌿</p>
+          <h3 class="text-xl font-semibold mt-4">Sterilization Programs</h3>
+          <p class="text-slate-600 mt-2">
+            Humane population management programs improve long-term welfare of street animals.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="space-y-10">
+      <div class="text-center space-y-3 max-w-3xl mx-auto">
+        <p class="tag text-accent">Community Engagement</p>
+        <h2 class="text-3xl font-semibold">Empowering Local Volunteers</h2>
+        <p class="text-slate-600">
+          Youth clubs, volunteers, and local caregivers are trained to identify, report, and assist animals in distress.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <article class="tile">
+          <p class="tag text-[0.55rem] text-slate-500">Kathmandu Valley</p>
+          <h3 class="text-lg font-semibold mt-2">Volunteer Patrols</h3>
+          <p class="text-slate-600 mt-2">Document animal wellbeing near heritage sites and provide immediate care when needed.</p>
+        </article>
+        <article class="tile">
+          <p class="tag text-[0.55rem] text-slate-500">Pokhara & Lakeside</p>
+          <h3 class="text-lg font-semibold mt-2">Community Shelters</h3>
+          <p class="text-slate-600 mt-2">Operate temporary shelters for injured street dogs and cats, integrating local volunteers.</p>
+        </article>
+        <article class="tile">
+          <p class="tag text-[0.55rem] text-slate-500">Terai Plains</p>
+          <h3 class="text-lg font-semibold mt-2">Humane Education</h3>
+          <p class="text-slate-600 mt-2">School programs and awareness campaigns promote safe coexistence with stray animals.</p>
+        </article>
+        <article class="tile">
+          <p class="tag text-[0.55rem] text-slate-500">High Himalayas</p>
+          <h3 class="text-lg font-semibold mt-2">Rescue Coordination</h3>
+          <p class="text-slate-600 mt-2">Coordinate with trekkers and local guides to rescue animals in remote mountainous areas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Adoption Stories -->
+    <section id="adoptions" class="panel rounded-[32px] p-8 space-y-10">
+      <div class="text-center space-y-3 max-w-3xl mx-auto">
+        <p class="tag text-accent">Adoption Stories</p>
+        <h2 class="text-3xl font-semibold">Happy Endings</h2>
+        <p class="text-slate-600">
+          Every adoption respects local traditions, home layouts, and family routines. PawNation tracks follow-ups to ensure lasting care.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="tile">
+          <h3 class="text-xl font-semibold mt-2">Maya & Goma</h3>
+          <p class="text-slate-600 mt-2">Adopted in Pokhara; trained for outdoor safety during lake cleanups.</p>
+        </article>
+        <article class="tile">
+          <h3 class="text-xl font-semibold mt-2">Sudeep & Tara</h3>
+          <p class="text-slate-600 mt-2">Living in Dharan; home modifications allow safe play and exercise.</p>
+        </article>
+        <article class="tile">
+          <h3 class="text-xl font-semibold mt-2">Phurpa & Mingma</h3>
+          <p class="text-slate-600 mt-2">Adopted in Namche Bazaar; participate in guided trekking and community awareness drives.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-slate-950 text-white py-16">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-4">
+        <p class="tag text-white/70">Connect with PawNation</p>
+        <h2 class="text-3xl font-semibold">Headquarters · Kirtipur Ring Road</h2>
+        <p class="text-white/70">
+          Satellite centers operate in Biratnagar, Pokhara, Bharatpur, and Mustang. Visits are coordinated with local volunteers and veterinarians.
+        </p>
+        <div class="space-y-2 text-white/75 text-sm">
+          <p>📞 +977 1-555-2080</p>
+          <p>✉️ hello@pawnation.org.np</p>
+          <p>Open Daily · 7:00 – 19:00 NST</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black text-white/60 text-center text-sm py-6">
+    <p>© <span id="year"></span> PawNation Nepal · Compassionate Animal Care</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
