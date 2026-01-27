@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate · PawNation Nepal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1a1612;
+      --ink-soft: #3d3630;
+      --ink-muted: #6b5f54;
+      --warm: #c4956a;
+      --warm-light: #dbb896;
+      --warm-glow: #e8c9a4;
+      --cream: #faf7f2;
+      --cream-dark: #f0ebe3;
+      --himalayan-deep: #0f1419;
+      --himalayan-mid: #1c2833;
+      --himalayan-soft: #2d3e50;
+      --snow: #ffffff;
+      --accent-teal: #5b8a8a;
+      --accent-sage: #8fa88b;
+      --success: #4a7c59;
+      --success-light: #e8f5e9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.1); }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .animate-slide-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+
+    .animate-slide-right {
+      animation: slideInRight 0.8s ease-out forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-300 { animation-delay: 0.3s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+    .delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+    /* Tag styling */
+    .tag {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      color: var(--warm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--warm);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: relative;
+      background: linear-gradient(165deg, var(--himalayan-deep) 0%, var(--himalayan-mid) 50%, var(--himalayan-soft) 100%);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(196, 149, 106, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(91, 138, 138, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    nav {
+      position: relative;
+      z-index: 100;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--warm-light) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(196, 149, 106, 0.3);
+    }
+
+    .logo-icon svg {
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+
+    .logo-text h1 {
+      font-size: 1.5rem;
+      color: white;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--warm);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.75rem 1.75rem;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--warm-light) 100%);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(196, 149, 106, 0.3);
+      text-decoration: none;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(196, 149, 106, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 3rem 6rem;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    .hero-icon svg {
+      width: 40px;
+      height: 40px;
+      color: var(--warm-light);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h2 em {
+      font-style: italic;
+      color: var(--warm-light);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Main Content */
+    main {
+      background: var(--cream);
+      padding: 4rem 0;
+    }
+
+    .donate-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Donation Form Section */
+    .donation-form-section {
+      background: white;
+      border-radius: 32px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
+    }
+
+    .section-title h3 {
+      font-size: 1.75rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Donation Type Toggle */
+    .donation-type {
+      display: flex;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 6px;
+      margin-bottom: 2rem;
+    }
+
+    .donation-type button {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .donation-type button.active {
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .donation-type button:hover:not(.active) {
+      color: var(--ink);
+    }
+
+    /* Amount Selection */
+    .amount-section {
+      margin-bottom: 2rem;
+    }
+
+    .amount-section label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .amount-option {
+      position: relative;
+    }
+
+    .amount-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .amount-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 1rem;
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 0;
+    }
+
+    .amount-option label .currency {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .amount-option label .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .amount-option label .impact {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .amount-option input:checked + label {
+      border-color: var(--warm);
+      background: linear-gradient(135deg, rgba(196, 149, 106, 0.08) 0%, rgba(219, 184, 150, 0.08) 100%);
+    }
+
+    .amount-option label:hover {
+      border-color: var(--warm-light);
+    }
+
+    /* Custom Amount */
+    .custom-amount {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .custom-amount .currency-prefix {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .custom-amount input {
+      width: 100%;
+      padding: 1rem 1.25rem 1rem 3.5rem;
+      border: 2px solid var(--cream-dark);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+      background: var(--cream);
+    }
+
+    .custom-amount input:focus {
+      outline: none;
+      border-color: var(--warm);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(196, 149, 106, 0.1);
+    }
+
+    /* Dedication Section */
+    .dedication-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--cream);
+      border-radius: 16px;
+    }
+
+    .dedication-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .dedication-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--warm);
+    }
+
+    .dedication-toggle span {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .dedication-fields {
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .dedication-fields.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--warm);
+      box-shadow: 0 0 0 3px rgba(196, 149, 106, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Donor Info */
+    .donor-info {
+      margin-bottom: 2rem;
+    }
+
+    .donor-info h4 {
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, var(--warm) 0%, #d4a574 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(196, 149, 106, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(196, 149, 106, 0.45);
+    }
+
+    .submit-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Secure Badge */
+    .secure-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+    }
+
+    .secure-badge svg {
+      width: 16px;
+      height: 16px;
+      color: var(--success);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* QR Code Section */
+    .qr-section {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .qr-section h4 {
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .qr-section > p {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-container {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-image-wrapper {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-instructions {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .qr-instructions strong {
+      color: var(--ink);
+    }
+
+    /* Payment Methods */
+    .payment-methods {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .payment-methods h4 {
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .payment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .payment-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--cream);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .payment-item:hover {
+      background: var(--cream-dark);
+    }
+
+    .payment-item .icon {
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .payment-item .info h5 {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .payment-item .info p {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Impact Card */
+    .impact-card {
+      background: linear-gradient(135deg, var(--himalayan-deep) 0%, var(--himalayan-mid) 100%);
+      border-radius: 28px;
+      padding: 2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(196, 149, 106, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .impact-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .impact-list {
+      list-style: none;
+      position: relative;
+    }
+
+    .impact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .impact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .impact-list li .check {
+      width: 20px;
+      height: 20px;
+      background: rgba(196, 149, 106, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .impact-list li .check svg {
+      width: 12px;
+      height: 12px;
+      color: var(--warm-light);
+    }
+
+    /* Trust Badges Section */
+    .trust-section {
+      padding: 4rem 3rem;
+      background: white;
+    }
+
+    .trust-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .trust-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .trust-badge .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-badge .icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--warm);
+    }
+
+    .trust-badge .text {
+      text-align: left;
+    }
+
+    .trust-badge .text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .trust-badge .text span {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 5rem 3rem;
+      background: var(--cream);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .faq-header h3 {
+      font-size: 2rem;
+      color: var(--ink);
+      margin-top: 0.5rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.5rem 2rem;
+      background: none;
+      border: none;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.3s ease;
+    }
+
+    .faq-question:hover {
+      background: var(--cream);
+    }
+
+    .faq-question svg {
+      width: 20px;
+      height: 20px;
+      color: var(--warm);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-answer p {
+      padding: 0 2rem 1.5rem;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--himalayan-deep);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--warm-light);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .donate-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .impact-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 3rem 1.5rem 4rem;
+      }
+
+      .donate-container {
+        padding: 0 1.5rem;
+      }
+
+      .donation-form-section {
+        padding: 2rem;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-card {
+        grid-column: span 1;
+      }
+
+      .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-badges {
+        gap: 2rem;
+      }
+
+      .trust-badge {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .trust-badge .text {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .amount-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="pawnation-nepal.html" class="logo animate-slide-left">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c1.1 0 2 .9 2 2 0 .5-.2 1-.5 1.4l-2.5 3.2-2.5-3.2C8.2 5 8 4.5 8 4c0-1.1.9-2 2-2h2zm-6.6 5l.7.1c1 .1 1.9.7 2.3 1.6l1.3 2.6-4.4 1.4c-1.6.5-3.3-.7-3.3-2.4 0-1.5 1.1-2.7 2.5-3.3l.9-.4zm13.2 0l.9.4c1.4.6 2.5 1.8 2.5 3.3 0 1.7-1.7 2.9-3.3 2.4l-4.4-1.4 1.3-2.6c.4-.9 1.3-1.5 2.3-1.6l.7-.1zM7.5 15.2l1.8-.6c1.2-.4 2.5-.4 3.7 0l1.8.6c1.4.5 2.2 1.9 1.8 3.3-.5 1.7-2.3 2.7-4.1 2.3h-.7c-1.8.4-3.6-.6-4.1-2.3-.4-1.4.4-2.8 1.8-3.3z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>PawNation Nepal</h1>
+          <span>Kathmandu Valley Network</span>
+        </div>
+      </a>
+
+      <div class="nav-links animate-fade-in">
+        <a href="pawnation-nepal.html#vision">Vision</a>
+        <a href="pawnation-nepal.html#initiatives">Initiatives</a>
+        <a href="pawnation-nepal.html#community">Community</a>
+        <a href="pawnation-nepal.html#adoptions">Stories</a>
+        <a href="pawnation-nepal.html#contact">Contact</a>
+      </div>
+
+      <a href="pawnation-nepal.html" class="nav-cta animate-slide-right">← Back Home</a>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icon animate-fade-in-up delay-100">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h2 class="animate-fade-in-up delay-200">Your generosity saves <em>lives</em></h2>
+      <p class="animate-fade-in-up delay-300">
+        Every donation directly supports rescue operations, medical care, shelter, and food for animals in need across Nepal.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="donate-container">
+      
+      <!-- Donation Form -->
+      <div class="donation-form-section">
+        <div class="section-title">
+          <h3>Make a Donation</h3>
+          <p>Choose your contribution amount and payment method</p>
+        </div>
+
+        <!-- Donation Type -->
+        <div class="donation-type">
+          <button class="active" onclick="setDonationType(this)">One-Time</button>
+          <button onclick="setDonationType(this)">Monthly</button>
+        </div>
+
+        <!-- Amount Selection -->
+        <div class="amount-section">
+          <label>Select Amount (NPR)</label>
+          <div class="amount-grid">
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt500" value="500">
+              <label for="amt500">
+                <span class="currency">NPR</span>
+                <span class="value">500</span>
+                <span class="impact">Feeds 5 animals</span>
+              </label>
+            </div>
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt1000" value="1000" checked>
+              <label for="amt1000">
+                <span class="currency">NPR</span>
+                <span class="value">1,000</span>
+                <span class="impact">1 week of care</span>
+              </label>
+            </div>
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt2500" value="2500">
+              <label for="amt2500">
+                <span class="currency">NPR</span>
+                <span class="value">2,500</span>
+                <span class="impact">Vaccination drive</span>
+              </label>
+            </div>
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt5000" value="5000">
+              <label for="amt5000">
+                <span class="currency">NPR</span>
+                <span class="value">5,000</span>
+                <span class="impact">1 rescue mission</span>
+              </label>
+            </div>
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt10000" value="10000">
+              <label for="amt10000">
+                <span class="currency">NPR</span>
+                <span class="value">10,000</span>
+                <span class="impact">Surgery support</span>
+              </label>
+            </div>
+            <div class="amount-option">
+              <input type="radio" name="amount" id="amt25000" value="25000">
+              <label for="amt25000">
+                <span class="currency">NPR</span>
+                <span class="value">25,000</span>
+                <span class="impact">Shelter sponsor</span>
+              </label>
+            </div>
+          </div>
+          <div class="custom-amount">
+            <span class="currency-prefix">NPR</span>
+            <input type="number" placeholder="Enter custom amount" id="customAmount">
+          </div>
+        </div>
+
+        <!-- Dedication -->
+        <div class="dedication-section">
+          <label class="dedication-toggle">
+            <input type="checkbox" id="dedicationToggle" onchange="toggleDedication()">
+            <span>Dedicate this donation in honor or memory of someone</span>
+          </label>
+          <div class="dedication-fields" id="dedicationFields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="honoree">Honoree's Name</label>
+                <input type="text" id="honoree" placeholder="Their name">
+              </div>
+              <div class="form-group">
+                <label for="dedicationType">Dedication Type</label>
+                <input type="text" id="dedicationType" placeholder="In honor of / In memory of">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donor Information -->
+        <div class="donor-info">
+          <h4>Your Information</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="First name">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone" placeholder="+977 98XXXXXXXX">
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button class="submit-btn" type="submit">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Complete Donation
+        </button>
+
+        <div class="secure-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+          </svg>
+          <span>Secure & encrypted donation</span>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        
+        <!-- QR Code Section -->
+        <div class="qr-section">
+          <h4>Scan to Donate</h4>
+          <p>Quick payment via mobile banking</p>
+          <div class="qr-container">
+            <div class="qr-image-wrapper">
+              <img src="IMG_4965.jpeg" alt="Scan QR Code to Donate" class="qr-image">
+            </div>
+          </div>
+          <p class="qr-instructions">
+            <strong>How to donate:</strong><br>
+            Open your eSewa, Khalti, or banking app → Scan QR → Enter amount → Confirm payment
+          </p>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+          <h4>Other Payment Options</h4>
+          <div class="payment-list">
+            <div class="payment-item">
+              <div class="icon">💚</div>
+              <div class="info">
+                <h5>eSewa</h5>
+                <p>ID: 9769761232</p>
+              </div>
+            </div>
+            <div class="payment-item">
+              <div class="icon">💜</div>
+              <div class="info">
+                <h5>Khalti</h5>
+                <p>ID: 9769761232</p>
+              </div>
+            </div>
+            <div class="payment-item">
+              <div class="icon">🏦</div>
+              <div class="info">
+                <h5>Bank Transfer</h5>
+                <p>NIC Asia - 9769761232</p>
+              </div>
+            </div>
+            <div class="payment-item">
+              <div class="icon">🌍</div>
+              <div class="info">
+                <h5>International</h5>
+                <p>PayPal / Wire Transfer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Card -->
+        <div class="impact-card">
+          <h4>Your Impact</h4>
+          <ul class="impact-list">
+            <li>
+              <div class="check">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <span>100% of donations go directly to animal care</span>
+            </li>
+            <li>
+              <div class="check">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <span>Tax-deductible receipt provided</span>
+            </li>
+            <li>
+              <div class="check">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <span>Monthly impact reports for recurring donors</span>
+            </li>
+            <li>
+              <div class="check">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <span>Recognition on our donor wall</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Trust Section -->
+  <section class="trust-section">
+    <div class="trust-container">
+      <p class="trust-title">Trusted by donors worldwide</p>
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <div class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="text">
+            <strong>Secure Payments</strong>
+            <span>256-bit SSL encryption</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="text">
+            <strong>Verified Charity</strong>
+            <span>Registered NGO in Nepal</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="text">
+            <strong>12+ Years</strong>
+            <span>Serving animals since 2012</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="text">
+            <strong>10,000+ Donors</strong>
+            <span>Growing community</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="faq-container">
+      <div class="faq-header">
+        <p class="tag">Questions</p>
+        <h3>Frequently Asked Questions</h3>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How is my donation used?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>100% of your donation goes directly to animal care. This includes food, medical treatment, shelter maintenance, rescue operations, and sterilization programs. Our operational costs are covered by separate grants.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is my donation tax-deductible?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! PawNation Nepal is a registered NGO. You'll receive an official receipt for your donation that can be used for tax purposes in Nepal and many other countries.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can I cancel my monthly donation?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. You can cancel your recurring donation at any time by contacting us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d55585151527d4d5c4a535c4954525313524f5a13534d">[email&#160;protected]</a> or through your payment provider. No questions asked.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How can I donate from outside Nepal?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>International donors can contribute via PayPal or international wire transfer. Contact us for bank details. We also accept cryptocurrency donations through our partner platform.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> PawNation Nepal · <a href="pawnation-nepal.html">Return to Homepage</a></p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function setDonationType(btn) {
+      document.querySelectorAll('.donation-type button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleDedication() {
+      const fields = document.getElementById('dedicationFields');
+      const toggle = document.getElementById('dedicationToggle');
+      if (toggle.checked) {
+        fields.classList.add('active');
+      } else {
+        fields.classList.remove('active');
+      }
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+      
+      // Open clicked if it wasn't active
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // Clear radio selection when custom amount is focused
+    document.getElementById('customAmount').addEventListener('focus', function() {
+      document.querySelectorAll('input[name="amount"]').forEach(radio => radio.checked = false);
+    });
+
+    // Clear custom amount when preset is selecte
