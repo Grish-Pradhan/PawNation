@@ -3,272 +3,1796 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PawNation Nepal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>PawNation Nepal · Compassionate Animal Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     :root {
-      --ink: #111827;
-      --accent: #c08457;
-      --accent-dark: #8b5a2b;
-      --canvas: #f8f5f1;
+      --ink: #1a1612;
+      --ink-soft: #3d3630;
+      --ink-muted: #6b5f54;
+      --warm: #c4956a;
+      --warm-light: #dbb896;
+      --warm-glow: #e8c9a4;
+      --cream: #faf7f2;
+      --cream-dark: #f0ebe3;
+      --himalayan-deep: #0f1419;
+      --himalayan-mid: #1c2833;
+      --himalayan-soft: #2d3e50;
+      --snow: #ffffff;
+      --accent-teal: #5b8a8a;
+      --accent-sage: #8fa88b;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Lora', serif;
-      background: radial-gradient(circle at 15% 20%, rgba(17, 24, 39, 0.06), transparent 45%),
-                  radial-gradient(circle at 80% 0%, rgba(192, 132, 87, 0.08), transparent 40%),
-                  var(--canvas);
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
       color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    h1, h2, h3 {
-      font-family: 'Montserrat', sans-serif;
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      line-height: 1.2;
     }
 
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .animate-slide-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+
+    .animate-slide-right {
+      animation: slideInRight 0.8s ease-out forwards;
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.7s ease-out forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-300 { animation-delay: 0.3s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+    .delay-500 { animation-delay: 0.5s; opacity: 0; }
+    .delay-600 { animation-delay: 0.6s; opacity: 0; }
+    .delay-700 { animation-delay: 0.7s; opacity: 0; }
+    .delay-800 { animation-delay: 0.8s; opacity: 0; }
+
+    /* Tag styling */
     .tag {
-      font-family: 'Raleway', sans-serif;
-      letter-spacing: 0.4em;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      font-size: 0.68rem;
-      color: var(--accent-dark);
+      font-size: 0.7rem;
+      color: var(--warm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .himalayan-gradient {
-      background: linear-gradient(120deg, #0b1220, #172233 55%, #213246);
+    .tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--warm);
     }
 
-    .panel {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    /* Header & Navigation */
+    header {
+      position: relative;
+      background: linear-gradient(165deg, var(--himalayan-deep) 0%, var(--himalayan-mid) 50%, var(--himalayan-soft) 100%);
+      min-height: 100vh;
+      overflow: hidden;
     }
 
-    .stat-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 1rem;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .tile {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(17, 24, 39, 0.06);
-      border-radius: 28px;
-      padding: 1.5rem;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .tile:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
-    }
-
-    .soft-border {
-      border: 1px solid rgba(192, 132, 87, 0.2);
-    }
-
-    .text-accent { color: var(--accent); }
-    .text-accent-dark { color: var(--accent-dark); }
-
-    .rounded-img { border-radius: 32px; overflow: hidden; }
-
-    .overlay-card {
+    header::before {
+      content: '';
       position: absolute;
-      background: rgba(255, 255, 255, 0.95);
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(196, 149, 106, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(91, 138, 138, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    /* Animated grain texture */
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    nav {
+      position: relative;
+      z-index: 100;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--warm-light) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(196, 149, 106, 0.3);
+    }
+
+    .logo-icon svg {
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+
+    .logo-text h1 {
+      font-size: 1.5rem;
+      color: white;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--warm);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.75rem 1.75rem;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--warm-light) 100%);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(196, 149, 106, 0.3);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(196, 149, 106, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 3rem 8rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      color: white;
+    }
+
+    .hero-tag {
+      color: var(--warm-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tag::before {
+      background: var(--warm-light);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h2 em {
+      font-style: italic;
+      color: var(--warm-light);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--warm) 0%, #d4a574 100%);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 24px rgba(196, 149, 106, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(196, 149, 106, 0.5);
+    }
+
+    .btn-secondary {
+      padding: 1rem 2rem;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    /* Hero Image */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image-main {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+
+    .hero-image-main img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-image-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(15,20,25,0.4) 100%);
+      z-index: 1;
+    }
+
+    /* Floating stat cards */
+    .stat-float {
+      position: absolute;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .stat-float.top-left {
+      top: -20px;
+      left: -40px;
+      animation-delay: 0s;
+    }
+
+    .stat-float.bottom-right {
+      bottom: 40px;
+      right: -30px;
+      animation-delay: 1s;
+    }
+
+    .stat-float .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--warm);
+      line-height: 1;
+    }
+
+    .stat-float .label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      position: relative;
+      z-index: 20;
+      max-width: 1200px;
+      margin: -4rem auto 0;
+      padding: 0 3rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .stat-item {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--cream-dark);
+      transition: background 0.3s ease;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item:hover {
+      background: var(--cream);
+    }
+
+    .stat-item .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
       color: var(--ink);
-      border-radius: 1.5rem;
-      padding: 1rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      line-height: 1;
+    }
+
+    .stat-item .number span {
+      color: var(--warm);
+    }
+
+    .stat-item .label {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Main Content */
+    main {
+      background: var(--cream);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 8rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 1rem 0;
+      color: var(--ink);
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    /* Vision Section */
+    .vision-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .vision-content {
+      padding: 3rem;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .vision-content h3 {
+      font-size: 2.5rem;
+      margin: 1rem 0 1.5rem;
+      color: var(--ink);
+    }
+
+    .vision-content p {
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      line-height: 1.9;
+    }
+
+    .vision-list {
+      list-style: none;
+    }
+
+    .vision-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .vision-list li:last-child {
+      border-bottom: none;
+    }
+
+    .vision-list .icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--warm-glow) 0%, var(--warm-light) 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vision-list .icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--ink);
+    }
+
+    .vision-list .text h4 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .vision-list .text p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    .vision-images {
+      position: relative;
+      height: 600px;
+    }
+
+    .vision-img {
+      position: absolute;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .vision-img.main {
+      width: 80%;
+      height: 70%;
+      top: 0;
+      right: 0;
+    }
+
+    .vision-img.secondary {
+      width: 50%;
+      height: 45%;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      border: 6px solid white;
+    }
+
+    .vision-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Initiatives Grid */
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .initiative-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .initiative-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--warm) 0%, var(--accent-sage) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .initiative-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .initiative-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .initiative-card .icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+    }
+
+    .initiative-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    .initiative-card p {
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .initiative-card .learn-more {
+      color: var(--warm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s ease;
+    }
+
+    .initiative-card .learn-more:hover {
+      gap: 0.75rem;
+    }
+
+    /* Community Section */
+    .community-section {
+      background: linear-gradient(180deg, var(--cream) 0%, white 100%);
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .community-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+    }
+
+    .community-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .community-card .image {
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .community-card .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .community-card:hover .image img {
+      transform: scale(1.08);
+    }
+
+    .community-card .content {
+      padding: 1.5rem;
+    }
+
+    .community-card .location {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.5rem;
+    }
+
+    .community-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .community-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Adoptions Section */
+    .adoptions-section {
+      background: var(--himalayan-deep);
+      border-radius: 48px;
+      margin: 0 2rem;
+      padding: 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .adoptions-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 50% 30% at 10% 80%, rgba(196, 149, 106, 0.15), transparent),
+        radial-gradient(ellipse 40% 40% at 90% 20%, rgba(91, 138, 138, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    .adoptions-section .section-header {
+      color: white;
+    }
+
+    .adoptions-section .section-header h2 {
+      color: white;
+    }
+
+    .adoptions-section .section-header p {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .adoptions-section .tag {
+      color: var(--warm-light);
+    }
+
+    .adoptions-section .tag::before {
+      background: var(--warm-light);
+    }
+
+    .adoptions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .adoption-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+    }
+
+    .adoption-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-4px);
+    }
+
+    .adoption-card .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .adoption-card .names {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .adoption-card .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--warm) 0%, var(--warm-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .adoption-card .info h4 {
+      color: white;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .adoption-card .info span {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+
+    /* Impact Section */
+    .impact-section {
+      background: white;
+    }
+
+    .impact-content {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .impact-text h3 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .impact-text p {
+      color: var(--ink-soft);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .impact-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .impact-feature {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .impact-feature:hover {
+      background: var(--cream-dark);
+    }
+
+    .impact-feature .icon {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .impact-feature h4 {
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-feature p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--cream);
+      padding: 6rem 3rem;
+    }
+
+    .contact-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .contact-info p {
+      color: var(--ink-soft);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 400px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item .icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    .contact-item .icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--warm);
+    }
+
+    .contact-item .text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item .text p {
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 32px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .contact-form h3 {
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--cream-dark);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+      background: var(--cream);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--warm);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(196, 149, 106, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, var(--warm) 0%, #d4a574 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(196, 149, 106, 0.3);
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(196, 149, 106, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--himalayan-deep);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer-links h4 {
+      color: white;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--warm-light);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--warm);
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content {
+        order: 2;
+      }
+
+      .hero-visual {
+        order: 1;
+        height: 400px;
+      }
+
+      .hero-description {
+        margin: 0 auto 2.5rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item {
+        border-bottom: 1px solid var(--cream-dark);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) {
+        border-bottom: none;
+      }
+
+      .vision-section,
+      .impact-content {
+        grid-template-columns: 1fr;
+      }
+
+      .vision-images {
+        height: 400px;
+      }
+
+      .initiatives-grid,
+      .adoptions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 1.5rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--cream-dark);
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-features {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .adoptions-section {
+        margin: 0;
+        border-radius: 0;
+        padding: 4rem 1.5rem;
+      }
+
+      .stat-float {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="text-slate-900">
+<body>
 
   <!-- Header -->
-  <header class="himalayan-gradient text-white">
-    <nav class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm">
-      <div class="flex items-center gap-3">
-        <div class="bg-white/10 rounded-2xl p-3">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
-            <path d="M12 2c1.1 0 2 .9 2 2 0 .5-.2 1-.5 1.4l-2.5 3.2-2.5-3.2C8.2 5 8 4.5 8 4c0-1.1.9-2 2-2h2zm-6.6 5l.7.1c1 .1 1.9.7 2.3 1.6l1.3 2.6-4.4 1.4c-1.6.5-3.3-.7-3.3-2.4 0-1.5 1.1-2.7 2.5-3.3l.9-.4zm13.2 0l.9.4c1.4.6 2.5 1.8 2.5 3.3 0 1.7-1.7 2.9-3.3 2.4l-4.4-1.4 1.3-2.6c.4-.9 1.3-1.5 2.3-1.6l.7-.1zM7.5 15.2l1.8-.6c1.2-.4 2.5-.4 3.7 0l1.8.6c1.4.5 2.2 1.9 1.8 3.3-.5 1.7-2.3 2.7-4.1 2.3h-.7c-1.8.4-3.6-.6-4.1-2.3-.4-1.4.4-2.8 1.8-3.3z" />
+  <header>
+    <nav>
+      <div class="logo animate-slide-left">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c1.1 0 2 .9 2 2 0 .5-.2 1-.5 1.4l-2.5 3.2-2.5-3.2C8.2 5 8 4.5 8 4c0-1.1.9-2 2-2h2zm-6.6 5l.7.1c1 .1 1.9.7 2.3 1.6l1.3 2.6-4.4 1.4c-1.6.5-3.3-.7-3.3-2.4 0-1.5 1.1-2.7 2.5-3.3l.9-.4zm13.2 0l.9.4c1.4.6 2.5 1.8 2.5 3.3 0 1.7-1.7 2.9-3.3 2.4l-4.4-1.4 1.3-2.6c.4-.9 1.3-1.5 2.3-1.6l.7-.1zM7.5 15.2l1.8-.6c1.2-.4 2.5-.4 3.7 0l1.8.6c1.4.5 2.2 1.9 1.8 3.3-.5 1.7-2.3 2.7-4.1 2.3h-.7c-1.8.4-3.6-.6-4.1-2.3-.4-1.4.4-2.8 1.8-3.3z"/>
           </svg>
         </div>
-        <div>
-          <p class="text-xl font-semibold">PawNation Nepal</p>
-          <p class="text-white/70 text-[0.6rem] tracking-[0.45em] uppercase">Kathmandu Valley Network</p>
+        <div class="logo-text">
+          <h1>PawNation Nepal</h1>
+          <span>Kathmandu Valley Network</span>
         </div>
       </div>
-      <div class="flex flex-wrap gap-5 text-white/80">
-        <a href="#vision" class="hover:text-white">Vision</a>
-        <a href="#initiatives" class="hover:text-white">Initiatives</a>
-        <a href="#community" class="hover:text-white">Community</a>
-        <a href="#adoptions" class="hover:text-white">Adoptions</a>
-        <a href="#contact" class="hover:text-white">Connect</a>
+
+      <div class="nav-links animate-fade-in">
+        <a href="#vision">Vision</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#community">Community</a>
+        <a href="#adoptions">Stories</a>
+        <a href="#contact">Contact</a>
       </div>
+
+      <a href="pawnation-donate.html" class="nav-cta animate-slide-right">Donate Now</a>
     </nav>
 
     <!-- Hero -->
-    <div class="max-w-6xl mx-auto px-6 pb-20 pt-10 grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-center">
-      <div class="space-y-6">
-        <p class="uppercase tracking-[0.5em] text-xs text-white/60">Caring for Animals Across Nepal</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
-          Supporting street and companion animals across communities.
-        </h1>
-        <p class="text-white/80 text-lg">
-          PawNation coordinates shelters, rescue operations, sterilization programs, and community care initiatives to ensure animal welfare.
+    <div class="hero">
+      <div class="hero-content">
+        <p class="tag hero-tag animate-fade-in-up delay-100">Caring for Animals Across Nepal</p>
+        <h2 class="animate-fade-in-up delay-200">Every paw tells a story of <em>hope</em> and resilience</h2>
+        <p class="hero-description animate-fade-in-up delay-300">
+          PawNation coordinates shelters, rescue operations, sterilization programs, and community care initiatives to ensure every animal receives the compassion they deserve.
         </p>
+        <div class="hero-buttons animate-fade-in-up delay-400">
+          <a href="#adoptions" class="btn-primary">
+            Adopt a Friend
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#vision" class="btn-secondary">
+            Learn More
+          </a>
+        </div>
       </div>
-      <div class="relative">
-        <div class="rounded-[36px] overflow-hidden shadow-2xl border border-white/25">
-          <img src="https://images.unsplash.com/photo-1494256997604-768d1f608cac?auto=format&fit=crop&w=1000&q=80" alt="Dog in Kathmandu" class="w-full h-80 object-cover" />
+
+      <div class="hero-visual animate-scale-in delay-300">
+        <div class="hero-image-main">
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=80" alt="Happy dog" />
+        </div>
+        <div class="stat-float top-left">
+          <p class="number">2,400+</p>
+          <p class="label">Animals Rescued</p>
+        </div>
+        <div class="stat-float bottom-right">
+          <p class="number">98%</p>
+          <p class="label">Adoption Success</p>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-6 py-20 space-y-20">
-
-    <!-- Vision -->
-    <section id="vision" class="grid md:grid-cols-2 gap-10 items-center">
-      <div class="panel rounded-3xl p-8 space-y-5">
-        <p class="tag">Our Promise</p>
-        <h2 class="text-3xl font-semibold">Compassion in Action</h2>
-        <p class="text-slate-600">
-          PawNation unites caregivers, veterinarians, and volunteers to provide humane education, rescue, rehabilitation, and sterilization programs.
-        </p>
-        <ul class="space-y-3 text-slate-700">
-          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Tele-veterinary support connecting rural communities.</li>
-          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Community kitchens providing over 800 meals daily.</li>
-          <li class="flex gap-3"><span class="text-accent text-xl">•</span> Humane education in schools, temples, and youth clubs.</li>
-        </ul>
+  <!-- Stats Banner -->
+  <div class="stats-banner">
+    <div class="stats-grid">
+      <div class="stat-item animate-fade-in-up delay-100">
+        <p class="number">12<span>+</span></p>
+        <p class="label">Years of Service</p>
       </div>
-      <div class="rounded-img shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="Himalayan landscape" class="w-full h-80 object-cover rounded-[32px]" />
+      <div class="stat-item animate-fade-in-up delay-200">
+        <p class="number">800<span>+</span></p>
+        <p class="label">Daily Meals Served</p>
       </div>
-    </section>
-
-    <!-- Initiatives -->
-    <section id="initiatives" class="space-y-10">
-      <div class="text-center space-y-3 max-w-3xl mx-auto">
-        <p class="tag text-accent">Core Initiatives</p>
-        <h2 class="text-3xl font-semibold">Programs Across Nepal</h2>
-        <p class="text-slate-600">
-          Initiatives adapt to local geography and community needs, ensuring safe and dignified care for animals.
-        </p>
+      <div class="stat-item animate-fade-in-up delay-300">
+        <p class="number">45</p>
+        <p class="label">Partner Shelters</p>
       </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="tile">
-          <p class="text-3xl">🚑</p>
-          <h3 class="text-xl font-semibold mt-4">Rescue Operations</h3>
-          <p class="text-slate-600 mt-2">
-            Coordinated rescues for injured or at-risk animals in urban and rural areas.
-          </p>
-        </article>
-        <article class="tile">
-          <p class="text-3xl">🏥</p>
-          <h3 class="text-xl font-semibold mt-4">Rehabilitation & Care</h3>
-          <p class="text-slate-600 mt-2">
-            Providing medical treatment, shelter, and rehabilitation for animals in need.
-          </p>
-        </article>
-        <article class="tile">
-          <p class="text-3xl">🌿</p>
-          <h3 class="text-xl font-semibold mt-4">Sterilization Programs</h3>
-          <p class="text-slate-600 mt-2">
-            Humane population management programs improve long-term welfare of street animals.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Community -->
-    <section id="community" class="space-y-10">
-      <div class="text-center space-y-3 max-w-3xl mx-auto">
-        <p class="tag text-accent">Community Engagement</p>
-        <h2 class="text-3xl font-semibold">Empowering Local Volunteers</h2>
-        <p class="text-slate-600">
-          Youth clubs, volunteers, and local caregivers are trained to identify, report, and assist animals in distress.
-        </p>
-      </div>
-      <div class="grid md:grid-cols-4 gap-6">
-        <article class="tile">
-          <p class="tag text-[0.55rem] text-slate-500">Kathmandu Valley</p>
-          <h3 class="text-lg font-semibold mt-2">Volunteer Patrols</h3>
-          <p class="text-slate-600 mt-2">Document animal wellbeing near heritage sites and provide immediate care when needed.</p>
-        </article>
-        <article class="tile">
-          <p class="tag text-[0.55rem] text-slate-500">Pokhara & Lakeside</p>
-          <h3 class="text-lg font-semibold mt-2">Community Shelters</h3>
-          <p class="text-slate-600 mt-2">Operate temporary shelters for injured street dogs and cats, integrating local volunteers.</p>
-        </article>
-        <article class="tile">
-          <p class="tag text-[0.55rem] text-slate-500">Terai Plains</p>
-          <h3 class="text-lg font-semibold mt-2">Humane Education</h3>
-          <p class="text-slate-600 mt-2">School programs and awareness campaigns promote safe coexistence with stray animals.</p>
-        </article>
-        <article class="tile">
-          <p class="tag text-[0.55rem] text-slate-500">High Himalayas</p>
-          <h3 class="text-lg font-semibold mt-2">Rescue Coordination</h3>
-          <p class="text-slate-600 mt-2">Coordinate with trekkers and local guides to rescue animals in remote mountainous areas.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Adoption Stories -->
-    <section id="adoptions" class="panel rounded-[32px] p-8 space-y-10">
-      <div class="text-center space-y-3 max-w-3xl mx-auto">
-        <p class="tag text-accent">Adoption Stories</p>
-        <h2 class="text-3xl font-semibold">Happy Endings</h2>
-        <p class="text-slate-600">
-          Every adoption respects local traditions, home layouts, and family routines. PawNation tracks follow-ups to ensure lasting care.
-        </p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="tile">
-          <h3 class="text-xl font-semibold mt-2">Maya & Goma</h3>
-          <p class="text-slate-600 mt-2">Adopted in Pokhara; trained for outdoor safety during lake cleanups.</p>
-        </article>
-        <article class="tile">
-          <h3 class="text-xl font-semibold mt-2">Sudeep & Tara</h3>
-          <p class="text-slate-600 mt-2">Living in Dharan; home modifications allow safe play and exercise.</p>
-        </article>
-        <article class="tile">
-          <h3 class="text-xl font-semibold mt-2">Phurpa & Mingma</h3>
-          <p class="text-slate-600 mt-2">Adopted in Namche Bazaar; participate in guided trekking and community awareness drives.</p>
-        </article>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Contact -->
-  <section id="contact" class="bg-slate-950 text-white py-16">
-    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-      <div class="space-y-4">
-        <p class="tag text-white/70">Connect with PawNation</p>
-        <h2 class="text-3xl font-semibold">Headquarters · Kirtipur Ring Road</h2>
-        <p class="text-white/70">
-          Satellite centers operate in Biratnagar, Pokhara, Bharatpur, and Mustang. Visits are coordinated with local volunteers and veterinarians.
-        </p>
-        <div class="space-y-2 text-white/75 text-sm">
-          <p>📞 +977 1-555-2080</p>
-          <p>✉️ hello@pawnation.org.np</p>
-          <p>Open Daily · 7:00 – 19:00 NST</p>
-        </div>
+      <div class="stat-item animate-fade-in-up delay-400">
+        <p class="number">150<span>+</span></p>
+        <p class="label">Active Volunteers</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <footer class="bg-black text-white/60 text-center text-sm py-6">
-    <p>© <span id="year"></span> PawNation Nepal · Compassionate Animal Care</p>
+  <!-- Main Content -->
+  <main>
+
+    <!-- Vision Section -->
+    <section id="vision">
+      <div class="vision-section">
+        <div class="vision-content">
+          <p class="tag">Our Promise</p>
+          <h3>Compassion in Action</h3>
+          <p>
+            PawNation unites caregivers, veterinarians, and volunteers across Nepal to provide humane education, rescue, rehabilitation, and sterilization programs that create lasting change.
+          </p>
+          <ul class="vision-list">
+            <li>
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="text">
+                <h4>Tele-Veterinary Support</h4>
+                <p>Connecting rural communities with expert veterinary care through our 24/7 helpline.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <div class="text">
+                <h4>Community Kitchens</h4>
+                <p>Providing over 800 nutritious meals daily to street animals across the valley.</p>
+              </div>
+            </li>
+            <li>
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="text">
+                <h4>Humane Education</h4>
+                <p>Programs in schools, temples, and youth clubs promoting animal welfare awareness.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="vision-images">
+          <div class="vision-img main">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="Himalayan landscape" />
+          </div>
+          <div class="vision-img secondary">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" alt="Dogs playing" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Initiatives Section -->
+    <section id="initiatives">
+      <div class="section-header">
+        <p class="tag">Core Initiatives</p>
+        <h2>Programs Across Nepal</h2>
+        <p>Our initiatives adapt to local geography and community needs, ensuring safe and dignified care for all animals.</p>
+      </div>
+
+      <div class="initiatives-grid">
+        <article class="initiative-card">
+          <div class="icon">🚑</div>
+          <h3>Rescue Operations</h3>
+          <p>Coordinated 24/7 rescues for injured or at-risk animals in both urban centers and remote rural areas. Our rapid response team covers the entire Kathmandu Valley.</p>
+          <a href="#" class="learn-more">
+            Learn more
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </article>
+        <article class="initiative-card">
+          <div class="icon">🏥</div>
+          <h3>Rehabilitation & Care</h3>
+          <p>Comprehensive medical treatment, shelter, and rehabilitation services for animals in need. Our facilities include surgery suites and recovery wards.</p>
+          <a href="#" class="learn-more">
+            Learn more
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </article>
+        <article class="initiative-card">
+          <div class="icon">🌿</div>
+          <h3>Sterilization Programs</h3>
+          <p>Humane population management improving long-term welfare of street animals. We've performed over 15,000 sterilizations since our founding.</p>
+          <a href="#" class="learn-more">
+            Learn more
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community-section">
+      <div class="section-header">
+        <p class="tag">Community Engagement</p>
+        <h2>Empowering Local Volunteers</h2>
+        <p>Youth clubs, volunteers, and local caregivers are trained to identify, report, and assist animals in distress across Nepal.</p>
+      </div>
+
+      <div class="community-grid">
+        <article class="community-card">
+          <div class="image">
+            <img src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?auto=format&fit=crop&w=500&q=80" alt="Kathmandu temples" />
+          </div>
+          <div class="content">
+            <p class="location">Kathmandu Valley</p>
+            <h3>Volunteer Patrols</h3>
+            <p>Document animal wellbeing near heritage sites and provide immediate care when needed.</p>
+          </div>
+        </article>
+        <article class="community-card">
+          <div class="image">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80" alt="Pokhara lake" />
+          </div>
+          <div class="content">
+            <p class="location">Pokhara & Lakeside</p>
+            <h3>Community Shelters</h3>
+            <p>Temporary shelters for injured street dogs and cats, run by local volunteers.</p>
+          </div>
+        </article>
+        <article class="community-card">
+          <div class="image">
+            <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=500&q=80" alt="Terai plains" />
+          </div>
+          <div class="content">
+            <p class="location">Terai Plains</p>
+            <h3>Humane Education</h3>
+            <p>School programs promoting safe coexistence with stray animals.</p>
+          </div>
+        </article>
+        <article class="community-card">
+          <div class="image">
+            <img src="https://images.unsplash.com/photo-1486911278844-a81c5267e227?auto=format&fit=crop&w=500&q=80" alt="Himalayan mountains" />
+          </div>
+          <div class="content">
+            <p class="location">High Himalayas</p>
+            <h3>Rescue Coordination</h3>
+            <p>Working with trekkers and guides to rescue animals in remote areas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Adoptions Section -->
+    <section id="adoptions" class="adoptions-section">
+      <div class="section-header">
+        <p class="tag">Adoption Stories</p>
+        <h2>Happy Endings, New Beginnings</h2>
+        <p>Every adoption respects local traditions, home layouts, and family routines. We track follow-ups to ensure lasting care and happiness.</p>
+      </div>
+
+      <div class="adoptions-grid">
+        <article class="adoption-card">
+          <p class="quote">"Maya changed our lives. She greets every sunrise with us by Phewa Lake. Our home feels complete now."</p>
+          <div class="names">
+            <div class="avatar">S</div>
+            <div class="info">
+              <h4>Suman & Maya</h4>
+              <span>Adopted in Pokhara</span>
+            </div>
+          </div>
+        </article>
+        <article class="adoption-card">
+          <p class="quote">"Tara brings joy to everyone in our neighborhood. The children adore her playful spirit and gentle nature."</p>
+          <div class="names">
+            <div class="avatar">P</div>
+            <div class="info">
+              <h4>Priya & Tara</h4>
+              <span>Living in Dharan</span>
+            </div>
+          </div>
+        </article>
+        <article class="adoption-card">
+          <p class="quote">"Mingma joins us on every trek. He's become an ambassador for animal welfare in Sagarmatha."</p>
+          <div class="names">
+            <div class="avatar">P</div>
+            <div class="info">
+              <h4>Phurpa & Mingma</h4>
+              <span>Namche Bazaar</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+      <div class="section-header">
+        <p class="tag">Our Impact</p>
+        <h2>Making a Difference Every Day</h2>
+      </div>
+
+      <div class="impact-content">
+        <div class="impact-text">
+          <h3>Join Our Mission</h3>
+          <p>
+            Whether you volunteer, donate, or adopt, every action creates ripples of positive change for animals across Nepal. Together, we're building a more compassionate future.
+          </p>
+          <a href="#contact" class="btn-primary" style="background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%); box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+            Get Involved
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="impact-features">
+          <div class="impact-feature">
+            <div class="icon">🩺</div>
+            <h4>Free Veterinary Camps</h4>
+            <p>Monthly health camps providing vaccinations and treatments to animals in underserved areas.</p>
+          </div>
+          <div class="impact-feature">
+            <div class="icon">📱</div>
+            <h4>24/7 Helpline</h4>
+            <p>Round-the-clock emergency support for animal rescues and veterinary advice.</p>
+          </div>
+          <div class="impact-feature">
+            <div class="icon">🎓</div>
+            <h4>Training Programs</h4>
+            <p>Workshops for volunteers, caregivers, and community members on animal welfare.</p>
+          </div>
+          <div class="impact-feature">
+            <div class="icon">🤝</div>
+            <h4>Partner Network</h4>
+            <p>Collaborations with international organizations for knowledge sharing and resources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="contact-container">
+        <div class="contact-info">
+          <p class="tag">Get in Touch</p>
+          <h2>Let's Connect</h2>
+          <p>
+            Headquarters on Kirtipur Ring Road with satellite centers in Biratnagar, Pokhara, Bharatpur, and Mustang. Visits coordinated with local teams.
+          </p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="text">
+                <span>Phone</span>
+                <p>+977 1-555-2080</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="text">
+                <span>Email</span>
+                <p>hello@pawnation.org.np</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="text">
+                <span>Hours</span>
+                <p>Open Daily · 7:00 – 19:00 NST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Send a Message</h3>
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="How can we help?">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us more..."></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>PawNation Nepal</h3>
+        <p>Compassionate animal care across the Kathmandu Valley and beyond. Together, we create a kinder world for all beings.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#">Rescue Operations</a></li>
+          <li><a href="#">Rehabilitation</a></li>
+          <li><a href="#">Sterilization</a></li>
+          <li><a href="#">Education</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Donate</a></li>
+          <li><a href="#">Adopt</a></li>
+          <li><a href="#">Foster</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Emergency Help</a></li>
+          <li><a href="#">Pet Care Guide</a></li>
+          <li><a href="#">News & Blog</a></li>
+          <li><a href="#">Annual Report</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> PawNation Nepal · Compassionate Animal Care</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe cards and sections
+    document.querySelectorAll('.initiative-card, .community-card, .adoption-card, .impact-feature').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
   </script>
 </body>
 </html>
